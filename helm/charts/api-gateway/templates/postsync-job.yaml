@@ -1,0 +1,63 @@
+{{- if .Values.postSync.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: api-gateway-postsync
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: api-gateway-postsync
+    app.kubernetes.io/component: smoke-test
+    app.kubernetes.io/part-of: event-ticketing
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  backoffLimit: {{ .Values.postSync.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.postSync.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: api-gateway-postsync
+        app.kubernetes.io/part-of: event-ticketing
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: smoke-test
+          image: "{{ .Values.postSync.image.repository }}:{{ .Values.postSync.image.tag }}"
+          imagePullPolicy: {{ .Values.postSync.image.pullPolicy }}
+          command:
+            - /bin/sh
+            - -ec
+
+          args:
+            - |
+              echo "Starting API Gateway PostSync verification..."
+
+              curl \
+                --fail \
+                --silent \
+                --show-error \
+                --connect-timeout 5 \
+                --max-time 10 \
+                --retry 3 \
+                --retry-delay 5 \
+                --retry-connrefused \
+                "http://api-gateway:{{ .Values.service.port }}{{ .Values.readinessProbe.path }}"
+
+              echo
+              echo "API Gateway PostSync verification completed successfully."
+          resources:
+{{ toYaml .Values.postSync.resources | indent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+{{- end }}
