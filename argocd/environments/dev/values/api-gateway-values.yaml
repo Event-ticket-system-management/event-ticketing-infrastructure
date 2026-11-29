@@ -22,3 +22,5 @@ resources:
     cpu: 500m
 postSync:
   enabled: true
+syncFail:
+  enabled: true

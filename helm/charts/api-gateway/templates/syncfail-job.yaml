@@ -1,0 +1,58 @@
+{{- if .Values.syncFail.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: api-gateway-syncfail
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: api-gateway-syncfail
+    app.kubernetes.io/component: failure-handler
+    app.kubernetes.io/part-of: event-ticketing
+  annotations:
+    argocd.argoproj.io/hook: SyncFail
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: {{ .Values.syncFail.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.syncFail.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: api-gateway-syncfail
+        app.kubernetes.io/part-of: event-ticketing
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 100
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: failure-handler
+          image: "{{ .Values.syncFail.image.repository }}:{{ .Values.syncFail.image.tag }}"
+          imagePullPolicy: {{ .Values.syncFail.image.pullPolicy }}
+
+          command:
+            - /bin/sh
+            - -ec
+
+          args:
+            - |
+              echo "[ERROR] API Gateway synchronization failed."
+              echo "[INFO] Application: event-ticketing-dev-api-gateway"
+              echo "[INFO] Environment: {{ .Release.Namespace }}"
+              echo "[INFO] Argo CD SyncFail Hook triggered."
+              echo "[INFO] Inspect Argo CD synchronization operation details."
+              echo "[INFO] Failure handler completed successfully."
+
+          resources:
+{{ toYaml .Values.syncFail.resources | indent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+{{- end }}
