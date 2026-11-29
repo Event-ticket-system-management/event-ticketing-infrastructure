@@ -77,7 +77,6 @@ postSync:
       memory: 64Mi
 syncFail:
   enabled: false
-  testFailure: false
   image:
     repository: curlimages/curl
     tag: "8.21.0"

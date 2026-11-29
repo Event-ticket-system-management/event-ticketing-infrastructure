@@ -24,4 +24,3 @@ postSync:
   enabled: true
 syncFail:
   enabled: true
-  testFailure: true
