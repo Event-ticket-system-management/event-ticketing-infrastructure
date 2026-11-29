@@ -75,3 +75,18 @@ postSync:
     limits:
       cpu: 100m
       memory: 64Mi
+syncFail:
+  enabled: false
+  image:
+    repository: curlimages/curl
+    tag: "8.21.0"
+    pullPolicy: IfNotPresent
+  backoffLimit: 1
+  activeDeadlineSeconds: 60
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
