@@ -3,6 +3,10 @@ kind: Service
 metadata:
   name: api-gateway
   namespace: {{ .Release.Namespace }}
+  {{- if .Values.syncWaves.enabled }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWaves.service | quote }}
+  {{- end}}
   labels:
     app: api-gateway
     app.kubernetes.io/name: api-gateway
