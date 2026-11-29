@@ -90,3 +90,8 @@ syncFail:
     limits:
       cpu: 100m
       memory: 64Mi
+syncWaves:
+  enabled: false
+  configMap: "-1"
+  service: "-1"
+  deployment: "0"
