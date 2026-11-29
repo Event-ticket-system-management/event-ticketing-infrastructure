@@ -60,3 +60,18 @@ livenessProbe:
   periodSeconds: 15
   failureThreshold: 3
   timeoutSeconds: 4
+postSync:
+  enabled: false
+  image:
+    repository: curlimages/curl
+    tag: "8.21.0"
+    pullPolicy: IfNotPresent
+  backoffLimit: 2
+  activeDeadlineSeconds: 120
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
