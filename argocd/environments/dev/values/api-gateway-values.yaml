@@ -1,4 +1,4 @@
-replicaCount: 2
+replicaCount: 1
 image:
   repository: event-ticketing-api-gateway
   tag: "1.0.0"
