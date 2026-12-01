@@ -95,5 +95,3 @@ syncWaves:
   configMap: "-1"
   service: "-1"
   deployment: "0"
-pruneTest:
-  enabled: false
