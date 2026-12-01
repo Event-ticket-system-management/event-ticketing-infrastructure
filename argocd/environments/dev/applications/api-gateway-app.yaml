@@ -22,7 +22,7 @@ spec:
     namespace: event-ticketing-argocd-dev
   syncPolicy:
     automated:
-      enabled: false
+      enabled: true
       prune: true
       selfHeal: true
       allowEmpty: false
