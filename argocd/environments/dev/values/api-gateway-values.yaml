@@ -27,4 +27,4 @@ syncFail:
 syncWaves:
   enabled: true
 pruneTest:
-  enabled: false
+  enabled: true
