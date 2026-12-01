@@ -1,0 +1,14 @@
+{{- if .Values.pruneTest.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-prune-test
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: api-gateway-prune-test
+    app.kubernetes.io/component: pruning-test
+    app.kubernetes.io/part-of: event-ticketing
+data:
+  purpose: "Argo CD safe pruning verification"
+  environment: {{ .Release.Namespace | quote }}
+{{- end }}
