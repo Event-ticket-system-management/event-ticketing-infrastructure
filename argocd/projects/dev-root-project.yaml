@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: event-ticketing-dev-root
+  namespace: argocd
+spec:
+  description: Parent application project for the Event Ticketing development environment
+  sourceRepos:
+    - https://github.com/Event-ticket-system-management/event-ticketing-infrastructure.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: argocd
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: argoproj.io
+      kind: Application
