@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: event-ticketing-dev-user-service
   namespace: argocd
+  annotations:
+    gitops.event-ticketing.dev/managed-by: app-of-apps
 spec:
   project: event-ticketing-dev
   sources:
