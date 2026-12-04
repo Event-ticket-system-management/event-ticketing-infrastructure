@@ -1,8 +1,8 @@
 replicaCount: 2
 image:
   repository: ghcr.io/event-ticket-system-management/event-ticketing-api-gateway
-  tag: "sha-5543a38a8272323e9052b225c8c794c771340941"
-  digest: "sha256:1013f9999b32d4b19474630b4ae7b876bf5c6b22287382368002a5a8647cdec5"
+  tag: "sha-2a59366d633f17cf0c32da686dee7712e7c697cf"
+  digest: "sha256:3a91da01a2c43cdd5e457a203b74ca2371276aa89fc27e1636b29ca78dc1e7fc"
   pullPolicy: IfNotPresent
 config:
   serverPort: "9090"
